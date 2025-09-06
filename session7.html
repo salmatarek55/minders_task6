@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- task 1 -->
+    <h1> Welcome to the Tech Workshop</h1>
+    <div id="userInfo"></div>
+
+    <!-- task2 -->
+     <h1>Event Countdown </h1>
+    <div id="countdown"></div>
+    <button onclick="openWin()">Open Event Info</button>
+    <button onclick="closeWin()">Close</button>
+    <button onclick="focusWin()">Focus</button>
+    <button onclick="stopWin()">Stop</button>
+
+    <!-- task3 -->
+     <h1> Welcome to the Magic Card </h1>
+  <button onclick="changeBg()">Change Background</button>
+  <button onclick="showWindowSize()">Show Window Size</button>
+
+  <div id="visitorCard"></div>
+  <button onclick="setSession()">Set Session Info</button>
+  <button onclick="scrollUrl()">Scroll & Show URL</button>
+    
+    
+    <script>
+        //task1
+       alert("Welcome to the Tech Workshop!");
+       let userName = prompt("What's your name?");
+       let register = confirm("Do you want to register?");
+    if (register && userName) {
+      localStorage.setItem("name", userName);
+      sessionStorage.setItem("sessionActive", "true");
+    }
+    document.getElementById("userInfo").innerHTML = `
+      <p><strong>Name:</strong> ${localStorage.getItem("name") || "Guest"}</p>
+      <p><strong>Session Active:</strong> ${sessionStorage.getItem("sessionActive") || "false"}</p>
+      `;
+      
+      
+      //task2
+      let count = 10;
+    let countdownDiv = document.getElementById("countdown");
+    let interval = setInterval(() => {
+      countdownDiv.innerText = `Time left: ${count} seconds`;
+      count--;
+
+      if (count < 0) {
+        clearInterval(interval);
+        countdownDiv.innerText = "Event Started!";
+      }
+    }, 1000);
+
+    setTimeout(() => {
+      alert("⏰ Reminder: Event is about to start!");
+    }, 7000);
+
+
+    let myWindow;
+    function openWin() {
+      myWindow = window.open("", "Event Info", "width=400,height=300");
+      myWindow.document.write("<h2>📢 Event Info Window</h2>");
+    }
+    function closeWin() {
+      if (myWindow) myWindow.close();
+    }
+    function focusWin() {
+      if (myWindow) myWindow.focus();
+    }
+    function stopWin() {
+      clearInterval(interval);
+      alert("Countdown stopped.");
+    }
+
+
+    //task3
+    function changeBg() {
+      document.body.style.backgroundColor =
+        "#" + Math.floor(Math.random() * 16777215).toString(16);
+    }
+
+    function showWindowSize() {
+      alert(`Window: ${window.innerWidth} x ${window.innerHeight}`);
+    }
+
+    function displayVisitor() {
+      let name = localStorage.getItem("name") || "Guest";
+      let sessionActive = sessionStorage.getItem("sessionActive") || "false";
+      document.getElementById("visitorCard").innerHTML = `
+        <h3>🎉 Visitor Card</h3>
+        <p><b>Name:</b> ${name}</p>
+        <p><b>Window:</b> ${window.innerWidth} x ${window.innerHeight}</p>
+        <p><b>Active this session:</b> ${sessionActive}</p>
+      `;
+    }
+
+    function setSession() {
+      sessionStorage.setItem("sessionActive", "true");
+      displayVisitor();
+    }
+
+    function scrollUrl() {
+      alert(`Current URL: ${window.location.href}`);
+      window.scrollTo(0, document.body.scrollHeight);
+    }
+
+    displayVisitor();
+    </script>
+</body>
+</html>
